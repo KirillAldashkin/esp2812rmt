@@ -6,6 +6,7 @@ authors = ["KirillAldashkin"]
 description = "Low level driver for WS2812 LEDs using RMT peripheral via `esp-hal`."
 repository = "https://github.com/KirillAldashkin/esp2812rmt"
 license = "MIT OR Apache-2.0"
+categories = ["no-std::no-alloc", "embedded", "hardware-support"]
 
 [dependencies]
 esp-hal = { version = "1.3.0", default-features = false }

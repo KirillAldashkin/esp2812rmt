@@ -14,8 +14,8 @@ fn main() -> ! {
     let delay = esp_hal::delay::Delay::new();
     let rmt = esp_hal::rmt::Rmt::new(hal.RMT, Default::default()).unwrap();
 
-    // On "WeAct ESP32-S3 N8R8" and "ESP32-S3-DevKitC-1 v1.0" onboard LED is
-    // connected to pin 48. If you have another board, you have to change it
+    // On "WeAct ESP32-S3 N8R8" (only board I have) onboard LED is connected
+    // to pin 48. If you have another board, you might need to change it
     let mut driver = esp2812rmt::Ws2812::<1>::new(&rmt, hal.GPIO48, hal.RMT_CH0).unwrap();
 
     // Loop onboard LED through hue wheel

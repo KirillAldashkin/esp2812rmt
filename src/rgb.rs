@@ -20,3 +20,45 @@ impl AsRgb for Rgb {
         *self
     }
 }
+
+#[cfg(feature = "color")]
+impl AsRgb for color::Rgba8 {
+    fn as_rgb(&self) -> Rgb {
+        Rgb { r: self.r, g: self.g, b: self.b }
+    }
+}
+
+#[cfg(feature = "color")]
+impl AsRgb for color::PremulRgba8 {
+    fn as_rgb(&self) -> Rgb {
+        Rgb { r: self.r, g: self.g, b: self.b }
+    }
+}
+
+#[cfg(feature = "color")]
+impl<CS: color::ColorSpace> AsRgb for color::AlphaColor<CS> {
+    fn as_rgb(&self) -> Rgb {
+        self.to_rgba8().as_rgb()
+    }
+}
+
+#[cfg(feature = "color")]
+impl<CS: color::ColorSpace> AsRgb for color::OpaqueColor<CS> {
+    fn as_rgb(&self) -> Rgb {
+        self.to_rgba8().as_rgb()
+    }
+}
+
+#[cfg(feature = "color")]
+impl<CS: color::ColorSpace> AsRgb for color::PremulColor<CS> {
+    fn as_rgb(&self) -> Rgb {
+        self.to_rgba8().as_rgb()
+    }
+}
+
+#[cfg(feature = "color")]
+impl AsRgb for color::DynamicColor {
+    fn as_rgb(&self) -> Rgb {
+        self.to_alpha_color::<color::Srgb>().as_rgb()
+    }
+}

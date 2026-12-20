@@ -9,16 +9,21 @@ license = "MIT OR Apache-2.0"
 categories = ["no-std::no-alloc", "embedded", "hardware-support"]
 
 [dependencies]
+color = { version = "0.3.3", optional = true, default-features = false, features = ["libm"] }
 esp-hal = { version = "1.3.0", default-features = false }
 
 [dev-dependencies]
 esp-backtrace = { version = "0.21.0", features = [ "esp32s3", "println", "panic-handler" ] }
 esp-bootloader-esp-idf = { version = "0.7.0", features = ["esp32s3"] }
 esp-hal = { version = "1.3.0", features = ["esp32s3", "unstable"] }
-esp-println = { version = "0.19.0", features = ["esp32s3"] }
+esp-println = { version = "0.19.0", features = ["esp32s3", "uart"] }
+esp2812rmt = { path = ".", features = ["color"] }
 
 [profile.release]
 lto = true
 codegen-units = 1
 debug = 2
 opt-level = 's'
+
+[features]
+color = ["dep:color"]

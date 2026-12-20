@@ -1,4 +1,4 @@
-//! Control a single (possibly onboard) LED.
+//! Run a single (possibly onboard) LED through a hue wheel.
 #![no_std]
 #![no_main]
 

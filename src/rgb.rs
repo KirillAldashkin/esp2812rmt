@@ -21,6 +21,17 @@ impl AsRgb for Rgb {
     }
 }
 
+impl Rgb {
+    /// Creates a new color from `0xFFFFFF` notation.
+    pub const fn rgb(rgb: u32) -> Self {
+        Self {
+            r: (rgb >> 16) as u8,
+            g: (rgb >> 8) as u8,
+            b: rgb as u8,
+        }
+    }
+}
+
 #[cfg(feature = "color")]
 impl AsRgb for color::Rgba8 {
     fn as_rgb(&self) -> Rgb {

@@ -1,0 +1,11 @@
+[package]
+name = "single-hue"
+edition = "2024"
+
+[dependencies]
+defmt = "1.2.0"
+esp-backtrace = { version = "0.21.0", features = [ "esp32s3", "defmt", "panic-handler" ] }
+esp-bootloader-esp-idf = { version = "0.7.0", features = ["esp32s3"] }
+esp-hal = { version = "1.3.0", features = ["esp32s3", "unstable"] }
+esp-log = { version = "0.1.0", features = ["esp32s3", "defmt"] }
+esp2812rmt = { path = "../.." }

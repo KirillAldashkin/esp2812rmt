@@ -1,5 +1,5 @@
 [env]
-DEFMT_LOG="info"
+ESP_LOG="info"
 
 [target.'cfg(all())']
 runner = "espflash flash --monitor"

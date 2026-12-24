@@ -32,7 +32,7 @@ fn main() -> ! {
                     _ => esp2812rmt::Rgb { r: 255, g: 0, b: 255 - ch },
                 };
                 if ch == 0 {
-                    defmt::info!("Now at {},{},{}", rgb.r, rgb.g, rgb.b);
+                    log::info!("Now at {rgb:?}");
                 }
                 driver.write(&[rgb]).unwrap();
                 delay.delay_millis(4);

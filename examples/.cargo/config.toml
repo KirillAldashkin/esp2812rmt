@@ -1,0 +1,8 @@
+[env]
+DEFMT_LOG="info"
+
+[target.'cfg(all())']
+runner = "espflash flash --monitor"
+
+[unstable]
+build-std = ["core"]

@@ -13,11 +13,11 @@ cargo add esp2812rmt
 ## Examples
 There are some examples in [the corresponding folder](examples). First you need to configure them for your chip:
 1. Set your target in `[build]` block of [`config.toml`](.cargo/config.toml)
-2. Set your chip in feature flags of `[dev-dependencies]` in [`Cargo.toml`](Cargo.toml)
+2. Set your chip in feature flags of `[dependencies]` in [`Cargo.toml`](Cargo.toml)
 
-Then you can run any example with:
+Then you can run any example (from its folder) with:
 ```bash
-cargo run --release --example $EXAMPLE
+cargo run --release
 ```
 
 ## License
